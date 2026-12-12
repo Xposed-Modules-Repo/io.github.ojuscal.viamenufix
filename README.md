@@ -30,7 +30,7 @@ Via 的长按菜单会在点击点弹出，并按点击点所在半屏决定展�
 
 | 项目 | 值 |
 |---|---|
-| Via 版本 | **7.3.3 与 7.3.4**（实测两版 R8 名称映射一致，一份模块通吃） |
+| Via 版本 | **7.3.3 / 7.3.4 / 7.5.0 / 7.6.x**（一份模块覆盖全部，实测） |
 | 包名 | `mark.via`（国内版）/ `mark.via.gp`（Google Play 版） |
 | Xposed API | 82（LSPosed / EdXposed 通用） |
 | 实测环境 | OnePlus 13 / Android 16 / KernelSU + Zygisk Next + LSPosed |
@@ -47,7 +47,6 @@ Via 的菜单定位集中在一个方法里，按长按点是否位于下半屏�
 
 - 与 Via 的具体版本强绑定（R8 混淆名逐版本变化），升级后需重新适配
 - 只处理手指定位的菜单；地址栏长按的复制/粘贴小菜单走的是另一个类，未改动
-- 落点存在约 141px（一个状态栏）的系统性偏移，原因与实测结论见仓库 README，实测无碍
 
 ## 排错 / Troubleshooting
 
@@ -55,6 +54,6 @@ Via 的菜单定位集中在一个方法里，按长按点是否位于下半屏�
 adb logcat -d | grep ViaMenuFix
 ```
 
-日志标签是 `LSPosedFramework`。正常长按会打印 `fingerY=... menuH=... gravity 83->51 ...`，
-其中 `83->51` 表示「原本会向上展开，已改成向下」。若打印「挂钩失败（Via 版本可能已变化）」，
+日志标签是 `LSPosedFramework`。正常长按会打印 `fingerY=... wantTop=... frameTop=...`（含补偿值），
+以及 `加载于 mark.via 7.6.x`。若打印「挂钩失败（Via 版本可能已变化）」，
 说明 Via 升级后混淆名变了。
